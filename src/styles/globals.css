@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  /* scrollbar-width: thin; */
+  /* font-family: "Varela Round", sans-serif; */
+}
+
+:root {
+  --swiper-theme-color: #fff !important;
+}
+
+html {
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+input,
+textarea,
+button,
+select,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* search */
+.search-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-box {
+  width: 0;
+  flex-grow: 0;
+  overflow: hidden;
+}
+
+.search-box-expanded {
+  width: 100%;
+  flex-grow: 1;
+  outline: none;
+  border-radius: 7px;
+  background: #1F2937;
+  padding: 5px 10px;
+  margin:0px 8px 0px 0px;
+}
+
+.nav-icon{
+  cursor:pointer;
+  height:17px;
+  width:17px;
+}
+
+.container {
+  font-family: 'Inter', sans-serif;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+}
+
+.text {
+  font-size: 16px;
+  font-weight: 400;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ::-webkit-scrollbar {
+  display: none;
+} */
+
+
+/* Hide vertical scrollbar and show horizontal scrollbar */
+/* .custom-scrollbar {
+    overflow-y: hidden;
+    overflow-x: auto;
+} */
+
+/* Base scrollbar style */
+::-webkit-scrollbar {
+    width: 12px;  /* Show vertical scrollbar */
+    height: 12px; /* Show horizontal scrollbar */
+}
+
+/* Vertical scrollbar (hidden) */
+::-webkit-scrollbar:vertical {
+    width: 0px;
+}
+
+/* Horizontal scrollbar */
+::-webkit-scrollbar:horizontal {
+    height: 12px;
+    width: auto;
+}
+
+/* Scrollbar track */
+::-webkit-scrollbar-track {
+    background: #A9A9A9;
+    border-radius: 10px;
+}
