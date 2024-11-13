@@ -1,9 +1,9 @@
-import { useState, useEffect } from 'react';
 import SideNavbar from '@/components/Layout/DashboardLayout/SideNavbar';
-import { useRouter } from "next/router";
-import { RiArrowGoBackLine } from "react-icons/ri";
 import Link from "next/link";
-import StockChart from './stockChart';
+import { useRouter } from "next/router";
+import { useEffect, useState } from 'react';
+import { RiArrowGoBackLine } from "react-icons/ri";
+import StockChart from './stockWidget/stockChart';
 
 const StockDetails = () => {
     const router = useRouter();

@@ -1,13 +1,13 @@
 import "../styles/globals.css";
-
-// export default function App({ Component, pageProps }) {
-//   return <Component {...pageProps} />;
-// }
+import { ThemeProvider } from "next-themes";
 
 export default function App({ Component, pageProps }) {
   const getLayout = Component.getLayout || ((page) => page)
 
-
-  return getLayout(<Component {...pageProps} />)
+  return (
+    <ThemeProvider enableSystem={true} attribute="class">
+      {getLayout(<Component {...pageProps} />)}
+    </ThemeProvider>
+  );
 }
 

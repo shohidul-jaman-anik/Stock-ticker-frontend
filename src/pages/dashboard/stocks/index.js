@@ -1,8 +1,14 @@
-import React, { useState, useEffect } from 'react';
-import StocksList from './stocksList';
 import SideNavbar from '@/components/Layout/DashboardLayout/SideNavbar';
-import DashboardHomePage from '../dashboardHomePage';
+import { useEffect, useState } from 'react';
+// import DashBoardChart from '../dashboardHomePage/dashBoardChart';
 import TrendingTickers from '@/components/TrendingTickers/TrendingTickers';
+import StockChart from './stockWidget/stockChart';
+import SymbolInfoWidget from './stockWidget/symbolInfoWidget';
+import CompanyProfileWidget from './stockWidget/companyProfileWidget';
+import FundamentalDataWidget from './stockWidget/fundamentalDataWidget';
+import TechnicalAnalysisWidget from './stockWidget/technicalAnalysisWidget';
+import TimelineWidget from './stockWidget/timelineWidget';
+
 
 const Stocks = () => {
     const [stockData, setStockData] = useState([]);
@@ -27,11 +33,24 @@ const Stocks = () => {
     }, []);
 
     return (
-        <div>
-            <DashboardHomePage />
+        <div className="mt-3">
+            <div className='flex flex-col w-full lg:gap-10 gap-7 h-full'>
+      {/* <DashboardHomePage /> */}
+      {/* <DashBoardChart /> */}
+      <SymbolInfoWidget />
+      <StockChart symbol="NASDAQ:AAPL" />
+      <div className="my-8">
+      <CompanyProfileWidget />
+      </div>
+      <FundamentalDataWidget />
+      <div className="flex flex-col lg:flex-row items-center justify-between w-full lg:gap-10 gap-7">
+      <TechnicalAnalysisWidget />
+      <TimelineWidget />
+      </div>
+    </div>
             {/* <Stock stockData={stockData} /> */}
 
-            <div className="overflow-x-auto py-8">
+            {/* <div className="overflow-x-auto py-8">
                 <table className="min-w-full divide-y divide-gray-200">
                     <thead className="bg-custom-black">
                         <tr>
@@ -47,7 +66,7 @@ const Stocks = () => {
                         ))}
                     </tbody>
                 </table>
-            </div>
+            </div> */}
         </div>
     );
 };

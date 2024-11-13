@@ -1,3 +1,4 @@
+// My own previous:-
 // import { useState } from "react";
 // import { useWindowSize } from 'react-use';
 // import Head from "next/head";
@@ -13,7 +14,7 @@
 
 // function SideNavbar({ children, trendingTickers }) {
 //     const { width } = useWindowSize();
-//     const [open, setOpen] = useState(false);
+//     const [open, setOpen] = useState(true);
 //     const [searchTerm, setSearchTerm] = useState("");
 //     const [isSearchBoxExpanded, setIsSearchBoxExpanded] = useState(false);
 
@@ -31,7 +32,7 @@
 //             <div className="flex h-screen">
 //                 <div className={`${open && width >= 1024 ? "w-[287px] p-[1.37rem]" : !open ? "w-[110px] p-[1rem]" : "w-0 p-0"} bg-custom-black transition-width duration-300 overflow-y-auto hide-scrollbar transition-transform`}>
 //                     <div className="flex flex-col justify-start item-center">
-//                         <div className="px-[1rem] pt-6 flex items-center gap-2">
+//                         <div className="md:mx-0 mx-1 pt-6 flex items-center gap-2">
 //                             <Image
 //                                 src={logo}
 //                                 width={36}
@@ -39,13 +40,13 @@
 //                                 layout="fixed"
 //                                 alt="logo"
 //                             />
-//                             {open && (
+//                             {(width > 768 && open) && (
 //                                 <h1 className="text-lg font-bold text-custom-text-white uppercase">TIKR SMBL</h1>
 //                             )}
 //                         </div>
 //                         <div className={`${open ? "mt-10" : "mt-12"}`}>
 //                             {NavigationData.map((item, index) => (
-//                                 <Link key={index} href={item?.link} className="flex mb-[0.68rem] xl:mb-[1rem] justify-start items-center gap-4 pl-[1rem] hover:bg-custom-light-black p-1  rounded-md group cursor-pointer hover:shadow-lg m-auto h-[2.375rem]">
+//                                 <Link key={index} href={item?.link} className="flex mb-[0.28rem] justify-start items-center gap-4 pl-[1rem] hover:bg-custom-light-black focus:bg-custom-light-black p-1  rounded-md group cursor-pointer hover:shadow-lg m-auto h-[2.375rem]">
 //                                     <Image
 //                                         className={`${open ? "w-1.25" : "w-6"}`}
 //                                         data-tip="hello"
@@ -61,23 +62,23 @@
 //                                 </Link>
 //                             ))}
 //                         </div>
-//                         <div className="pl-[1rem] my-6">
+//                         {width < 768 && (<div className="pl-[1rem] my-6">
 //                             <MdKeyboardArrowLeft onClick={toggleSidebar} className={`text-custom-text-white border border-white text-2xl rounded-lg cursor-pointer ${!open && "rotate-180"}`} />
-//                         </div>
+//                         </div>)}
 //                     </div>
 //                 </div>
 //                 <div className="overflow-y-auto bg-custom-deep-black text-custom-text-white w-full">
-//                     <div className="navbar bg-custom-black min-h-[5rem] xl:min-h-[6.875rem] lg:px-[2.93rem] px-[1.37rem]">
-//                         <button className="btn btn-ghost btn-circle mr-[0.375rem]" onClick={toggleSidebar}>
+//                     <div className="navbar bg-custom-black min-h-[5rem] xl:min-h-[6.875rem] lg:px-[2.93rem] px-[1.37rem] fixed top-0 z-50">
+//                         {(width < 950 && open) && (<button className="btn btn-ghost btn-circle mr-[0.375rem]" onClick={toggleSidebar}>
 //                             <MdMenu className="text-custom-text-white text-2xl" />
-//                         </button>
+//                         </button>)}
 //                         <div className="navbar-start">
 //                             {width >= 768 && (<div className="flex-1">
 //                                 <h3 className="text-xl text-custom-text-white">Dashboard</h3>
 //                                 <p className="text-base text-custom-gray">Welcome Back John Smith!</p>
 //                             </div>)}
 //                         </div>
-//                         <div className="navbar-end lg:mr-20 mr-16">
+//                         <div className={`${width < 768 && "mr-14"} absolute end-64`}>
 //                             <SearchBar
 //                                 isSearchBoxExpanded={isSearchBoxExpanded}
 //                                 setIsSearchBoxExpanded={setIsSearchBoxExpanded}
@@ -116,14 +117,12 @@
 //                             <p className="text-sm text-custom-text-white font-normal">John smith</p>
 //                         </div>
 //                     </div>
-//                     <div className="flex">
-//                         <div className="flex-1 overflow-y-auto bg-custom-deep-black text-custom-text-white lg:px-[2.93rem] lg:py-[1.37rem] px-[1.37rem] py-[0.68rem]">
-//                             {children}
-//                         </div>
-//                         <div className="flex flex-col justify-start item-start bg-custom-black">
-//                             {trendingTickers}
-//                         </div>
+//                     <div className="flex-1 overflow-y-auto bg-custom-deep-black text-custom-text-white lg:px-[2.93rem] lg:py-[7.50rem] xl:py-[9.50rem] px-[1.37rem] py-[6.50rem] custom-scrollbar">
+//                         {children}
 //                     </div>
+//                 </div>
+//                 <div className="flex flex-col justify-start item-start bg-custom-black md:relative absolute end-0">
+//                     {trendingTickers}
 //                 </div>
 //             </div>
 //         </div>
@@ -137,6 +136,14 @@
 
 
 
+
+
+
+
+
+
+// TIKR SMBL:-
+
 import { useState } from "react";
 import { useWindowSize } from 'react-use';
 import Head from "next/head";
@@ -147,10 +154,19 @@ import user from '../../../assets/dashboard/user.jpg';
 import SearchBar from "@/components/Search/SearchBar";
 import { MdKeyboardArrowLeft, MdMenu } from "react-icons/md";
 import logo from '../../../assets/dashboard/logo/logo1.png';
+import blueLogo from '../../../assets/dashboard/logo/blue-logo.png';
+import textLogo from '../../../assets/dashboard/name.png';
+import demoLogo from '../../../assets/dashboard/logo/citadel-logo.png';
+import demoTextLogo from '../../../assets/dashboard/logo/citadel-text-logo.png';
 import { IoIosNotifications } from "react-icons/io";
+import { useRouter } from "next/router";
+import ThemeSelector from "@/components/Settings/ThemeSelector";
+import { FaArrowAltCircleLeft } from "react-icons/fa";
 
 
 function SideNavbar({ children, trendingTickers }) {
+    const router = useRouter();
+    const { pathname } = router;
     const { width } = useWindowSize();
     const [open, setOpen] = useState(true);
     const [searchTerm, setSearchTerm] = useState("");
@@ -160,63 +176,104 @@ function SideNavbar({ children, trendingTickers }) {
         setOpen(!open);
     };
 
+    // Add conditional class for `py-0` when on `/dashboard/options`
+    const containerClass = pathname === '/dashboard/options' && '!py-0';
+
     return (
         <div>
             <Head>
-                <title>Dashboard</title>
+                <title>TIKR SMBL</title>
                 <meta name="Dashboard" content="Generated by create next app" />
                 <link rel="icon" href="/pro.ico" />
             </Head>
+            {/* left dark:- #141C29 open ? "w-[110px] p-[1rem] */}
             <div className="flex h-screen">
-                <div className={`${open && width >= 1024 ? "w-[287px] p-[1.37rem]" : !open ? "w-[110px] p-[1rem]" : "w-0 p-0"} bg-custom-black transition-width duration-300 overflow-y-auto hide-scrollbar transition-transform`}>
+                <div 
+                className={`
+                    ${open ? "w-[287px] h-full p-[1.37rem]" : "w-0 p-0"} 
+                    bg-[#ffffff] 
+                    transition-width 
+                    duration-300 
+                    overflow-y-auto 
+                    hide-scrollbar 
+                    transition-transform 
+                    ${width <= 1023 ? "z-50 fixed left-0" : ""}
+                  `}
+                >
                     <div className="flex flex-col justify-start item-center">
-                        <div className="md:mx-0 mx-1 pt-6 flex items-center gap-2">
-                            <Image
-                                src={logo}
-                                width={36}
-                                height={30}
+                        <div className="md:mx-0 mx-1 lg:pt-4 pt-5 flex justify-start items-center gap-2 w-full">
+                        <ThemeSelector />
+                        <div className="!mx-auto">
+                        <Image
+                                src={blueLogo}
+                                className="mt-[1px] mr-4"
+                                width={29}
+                                height={29}
                                 layout="fixed"
                                 alt="logo"
                             />
-                            {(width > 768 && open) && (
+                        </div>
+                        {(width <= 1023) && (<button className="btn btn-ghost btn-circle mr-[0.375rem] absolute top-1 right-1" onClick={toggleSidebar}>
+                             <FaArrowAltCircleLeft className="text-custom-text-black text-3xl" />
+                         </button>)}
+
+                            {/* {(width > 834 && open) && (
                                 <h1 className="text-lg font-bold text-custom-text-white uppercase">TIKR SMBL</h1>
-                            )}
+                            )} */}
                         </div>
-                        <div className={`${open ? "mt-10" : "mt-12"}`}>
-                            {NavigationData.map((item, index) => (
-                                <Link key={index} href={item?.link} className="flex mb-[0.68rem] xl:mb-[1rem] justify-start items-center gap-4 pl-[1rem] hover:bg-custom-light-black focus:bg-custom-light-black p-1  rounded-md group cursor-pointer hover:shadow-lg m-auto h-[2.375rem]">
-                                    <Image
-                                        className={`${open ? "w-1.25" : "w-6"}`}
-                                        data-tip="hello"
-                                        src={item?.icon}
-                                        width={19}
-                                        height={20}
-                                        layout="fixed"
-                                        alt="Icon"
-                                    />
-                                    <h3 className={`flex-1 ${!open && "hidden"} text-base lg:text-lg xl:text-xl text-custom-gray group-hover:text-custom-text-white font-semibold font-sans duration-200`}>
-                                        {item?.label}
-                                    </h3>
-                                </Link>
-                            ))}
-                        </div>
-                        {width < 768 && (<div className="pl-[1rem] my-6">
+                        <div className={`${open ? "mt-7" : "mt-7"}`}>
+      {NavigationData.map((item, index) => {
+        const isActive = router.pathname === item?.link;
+
+        return (
+          <Link
+            key={index}
+            href={item?.link}
+            className={`flex mb-[0.35rem] justify-start items-center gap-4 pl-[1rem] ${
+              isActive ? "bg-custom-bg-light-gray" : 
+              "hover:bg-custom-bg-light-gray"
+            } p-1 rounded-md group hover:cursor-pointer hover:shadow-lg m-auto h-[2.175rem]`}
+          >
+            {/* <Image
+              className={`${open ? "w-5" : "w-6"} ${
+                item?.label === "Sectors" ? "w-4" : "w-6"
+              }`}
+              data-tip="hello"
+              src={item?.icon}
+              width={19}
+              height={20}
+              layout="fixed"
+              alt="Icon"
+            /> */}
+            <h3
+              className={`flex-1 ${
+                !open && "hidden"
+              } text-base lg:text-lg mx-4 text-custom-text-black group-hover:text-custom-text-black font-semibold font-sans duration-200`}
+            >
+              {item?.label}
+            </h3>
+          </Link>
+        );
+      })}
+    </div>
+                        {width <= 1023 && (<div className="pl-[1rem] my-6">
                             <MdKeyboardArrowLeft onClick={toggleSidebar} className={`text-custom-text-white border border-white text-2xl rounded-lg cursor-pointer ${!open && "rotate-180"}`} />
                         </div>)}
                     </div>
                 </div>
-                <div className="overflow-y-auto bg-custom-deep-black text-custom-text-white w-full">
-                    <div className="navbar bg-custom-black min-h-[5rem] xl:min-h-[6.875rem] lg:px-[2.93rem] px-[1.37rem] fixed top-0 z-50">
-                        {(width < 950 && open) && (<button className="btn btn-ghost btn-circle mr-[0.375rem]" onClick={toggleSidebar}>
-                            <MdMenu className="text-custom-text-white text-2xl" />
-                        </button>)}
-                        <div className="navbar-start">
-                            {width >= 768 && (<div className="flex-1">
-                                <h3 className="text-xl text-custom-text-white">Dashboard</h3>
-                                <p className="text-base text-custom-gray">Welcome Back John Smith!</p>
-                            </div>)}
-                        </div>
-                        <div className={`${width < 768 && "mr-14"} absolute end-64`}>
+                <div className="overflow-y-auto w-full 
+                dark:bg-custom-deep-black dark:text-custom-text-white bg-[#FAFAFC] text-custom-text-black">
+                    <div className="w-full">
+                    
+{/* Top header */}
+{/* <div className="bg-custom-black w-full sticky top-0 z-50">
+                       <div className="flex items-center md:min-h-[7rem] min-h-[4.5rem] w-full lg:mx-0 mx-4">
+                            <div className="flex justify-start md:justify-center flex-1">
+                            <h1 className="text-lg font-bold text-custom-text-white uppercase lg:ml-0 ml-2">TIKR SMBL</h1>
+                            </div>
+
+
+                            <div className={`${width < 768 && "mr-14"} absolute end-64`}>
                             <SearchBar
                                 isSearchBoxExpanded={isSearchBoxExpanded}
                                 setIsSearchBoxExpanded={setIsSearchBoxExpanded}
@@ -254,17 +311,211 @@ function SideNavbar({ children, trendingTickers }) {
                             </div>
                             <p className="text-sm text-custom-text-white font-normal">John smith</p>
                         </div>
+                        </div>
+                    </div> */}
+
+{/* lg:px-[2.94rem] lg:py-[2.50rem] xl:py-[3rem] px-[1.37rem] py-[2.50rem] */}
+
+                    <div className={`flex-1 overflow-y-auto lg:px-[2.94rem] lg:py-[2.50rem] xl:py-[3rem] px-[1.37rem] py-[2.50rem] custom-scrollbar ${containerClass}`}>
+
+                    <div className="">
+                    {(width <= 1023) && (<button onClick={toggleSidebar}>
+                             <MdMenu className="dark:text-custom-text-white text-custom-text-black text-2xl" />
+                         </button>)}
                     </div>
-                    <div className="flex-1 overflow-y-auto bg-custom-deep-black text-custom-text-white lg:px-[2.93rem] lg:py-[7.50rem] xl:py-[9.50rem] px-[1.37rem] py-[6.50rem] custom-scrollbar">
+
                         {children}
                     </div>
+                    </div>
                 </div>
-                <div className="flex flex-col justify-start item-start bg-custom-black md:relative absolute end-0">
+                {/* <div className="flex flex-col justify-start item-start !bg-custom-black z-40 h-auto">
                     {trendingTickers}
-                </div>
+                </div> */}
             </div>
         </div>
     );
 }
 
 export default SideNavbar;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// Final for every company logo changes:-
+// import { useState } from "react";
+// import { useWindowSize } from 'react-use';
+// import Head from "next/head";
+// import Image from "next/image";
+// import Link from "next/link";
+// import NavigationData from "./NavigationData";
+// import user from '../../../assets/dashboard/user.jpg';
+// import SearchBar from "@/components/Search/SearchBar";
+// import { MdKeyboardArrowLeft, MdMenu } from "react-icons/md";
+// import logo from '../../../assets/dashboard/logo/logo1.png';
+// import demoLogo from '../../../assets/dashboard/logo/citadel-logo.png';
+// import demoTextLogo from '../../../assets/dashboard/logo/citadel-text-logo.png';
+// import { IoIosNotifications } from "react-icons/io";
+
+
+// function SideNavbar({ children, trendingTickers }) {
+//     const { width } = useWindowSize();
+//     const [open, setOpen] = useState(true);
+//     const [searchTerm, setSearchTerm] = useState("");
+//     const [isSearchBoxExpanded, setIsSearchBoxExpanded] = useState(false);
+
+//     const toggleSidebar = () => {
+//         setOpen(!open);
+//     };
+
+//     return (
+//         <div>
+//             <Head>
+//                 <title>Dashboard</title>
+//                 <meta name="Dashboard" content="Generated by create next app" />
+//                 <link rel="icon" href="/pro.ico" />
+//             </Head>
+//             <div className="flex h-screen">
+//                 <div className={`${open && width >= 1024 ? "w-[287px] p-[1.37rem]" : !open ? "w-[110px] p-[1rem]" : "w-0 p-0"} bg-custom-black transition-width duration-300 overflow-y-auto hide-scrollbar transition-transform`}>
+//                     <div className="flex flex-col justify-start item-center">
+//                         <div className="md:mx-0 mx-1 pt-4 flex justify-center items-center gap-2">
+//                             <Image
+//                                 src={demoLogo}
+//                                 width={46}
+//                                 height={46}
+//                                 layout="fixed"
+//                                 alt="logo"
+//                             />
+//                             {/* {(width > 768 && open) && (
+//                                 <h1 className="text-lg font-bold text-custom-text-white uppercase">TIKR SMBL</h1>
+//                             )} */}
+//                         </div>
+//                         <div className={`${open ? "mt-12" : "mt-12"}`}>
+//                             {NavigationData.map((item, index) => (
+//                                 <Link key={index} href={item?.link} className="flex mb-[0.28rem] justify-start items-center gap-4 pl-[1rem] hover:bg-custom-light-black focus:bg-custom-light-black p-1  rounded-md group cursor-pointer hover:shadow-lg m-auto h-[2.375rem]">
+//                                     <Image
+//                                         className={`${open ? "w-1.25" : "w-6"}`}
+//                                         data-tip="hello"
+//                                         src={item?.icon}
+//                                         width={19}
+//                                         height={20}
+//                                         layout="fixed"
+//                                         alt="Icon"
+//                                     />
+//                                     <h3 className={`flex-1 ${!open && "hidden"} text-base lg:text-lg xl:text-xl text-custom-gray group-hover:text-custom-text-white font-semibold font-sans duration-200`}>
+//                                         {item?.label}
+//                                     </h3>
+//                                 </Link>
+//                             ))}
+//                         </div>
+//                         {width < 768 && (<div className="pl-[1rem] my-6">
+//                             <MdKeyboardArrowLeft onClick={toggleSidebar} className={`text-custom-text-white border border-white text-2xl rounded-lg cursor-pointer ${!open && "rotate-180"}`} />
+//                         </div>)}
+//                     </div>
+//                 </div>
+//                 <div className="overflow-y-auto bg-custom-deep-black text-custom-text-white w-full">
+//                     <div className="navbar bg-custom-black min-h-[5rem] xl:min-h-[6.875rem] lg:px-[2.93rem] px-[1.37rem] fixed top-0 z-50">
+//                         {(width < 950 && open) && (<button className="btn btn-ghost btn-circle mr-[0.375rem]" onClick={toggleSidebar}>
+//                             <MdMenu className="text-custom-text-white text-2xl" />
+//                         </button>)}
+//                         {/* <div className="navbar-start">
+//                             {width >= 768 && (<div className="flex-1">
+//                                 <h3 className="text-xl text-custom-text-white">Dashboard</h3>
+//                                 <p className="text-base text-custom-gray">Welcome Back John Smith!</p>
+//                             </div>)}
+//                         </div> */}
+
+//                        <div className="flex items-center justify-center ml-[26.2rem]">
+//                             <Image
+//                                 src={demoTextLogo}
+//                                 width={150}
+//                                 height={150}
+//                                 layout="fixed"
+//                                 alt="logo"
+//                             />
+//                         </div>
+//                         {/* <div className={`${width < 768 && "mr-14"} absolute end-64`}>
+//                             <SearchBar
+//                                 isSearchBoxExpanded={isSearchBoxExpanded}
+//                                 setIsSearchBoxExpanded={setIsSearchBoxExpanded}
+//                                 searchTerm={searchTerm}
+//                                 setSearchTerm={setSearchTerm}
+//                             />
+//                             <button className="btn btn-ghost btn-circle">
+//                                 <div className="indicator">
+//                                     <IoIosNotifications className="text-custom-text-white h-7 w-7" />
+//                                     <span className="badge badge-xs badge-white indicator-item">5</span>
+//                                 </div>
+//                             </button>
+//                             <div className="dropdown dropdown-end">
+//                                 <div tabIndex={0} role="button" className="btn btn-ghost btn-circle avatar flex justify-center items-center">
+//                                     <div className="w-[2.188rem] rounded-full">
+//                                         <Image
+//                                             src={user}
+//                                             width={35}
+//                                             height={35}
+//                                             layout="responsive"
+//                                             alt="Picture of the author"
+//                                         />
+//                                     </div>
+//                                 </div>
+//                                 <ul tabIndex={0} className=" bg-custom-black menu menu-sm dropdown-content mt-3 z-[1] p-[0.125rem] shadow rounded-box w-44">
+//                                     <li>
+//                                         <a className="justify-between">
+//                                             Profile
+//                                             <span className="badge">New</span>
+//                                         </a>
+//                                     </li>
+//                                     <li><a>Settings</a></li>
+//                                     <li><a>Logout</a></li>
+//                                 </ul>
+//                             </div>
+//                             <p className="text-sm text-custom-text-white font-normal">John smith</p>
+//                         </div> */}
+// {/* end-[18.5rem] */}
+// <div className="md:mx-0 mx-1 pt-0 flex justify-center items-center gap-2 absolute end-[18.8rem]">
+//                             <Image
+//                                 src={demoLogo}
+//                                 width={46}
+//                                 height={46}
+//                                 layout="fixed"
+//                                 alt="logo"
+//                             />
+//                             {/* {(width > 768 && open) && (
+//                                 <h1 className="text-lg font-bold text-custom-text-white uppercase">TIKR SMBL</h1>
+//                             )} */}
+//                         </div>
+//                     </div>
+//                     <div className="flex-1 overflow-y-auto bg-custom-deep-black text-custom-text-white lg:px-[2.94rem] lg:py-[7.50rem] xl:py-[9.50rem] px-[1.37rem] py-[6.50rem] custom-scrollbar">
+//                         {children}
+//                     </div>
+//                 </div>
+//                 <div className="flex flex-col justify-start item-start bg-custom-black md:relative absolute end-0">
+//                     {trendingTickers}
+//                 </div>
+//             </div>
+//         </div>
+//     );
+// }
+
+// export default SideNavbar;

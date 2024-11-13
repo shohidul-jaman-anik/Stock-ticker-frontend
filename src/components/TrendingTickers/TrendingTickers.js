@@ -68,6 +68,8 @@ import TrendingTickersList from './TikersValue/TrendingTickersList';
 import BiggestWinner from './TikersValue/BiggestWinner';
 import BiggestLosers from './TikersValue/BiggestLosers';
 import SearchHistory from './TikersValue/SearchHistory';
+import Image from "next/image";
+
 
 const TrendingTickers = () => {
     const { width } = useWindowSize();
@@ -114,13 +116,28 @@ const TrendingTickers = () => {
         { symbol: 'NPK', lastPrice: 3.41, WinnerChange: 2.05,  LosersChange: 0.08, companyName: 'AMC Entertainment..' },
     ];
 
+    // ${open ? "w-[225px] px-[1.35rem]" : "w-0 p-0"}
     return (
-        <div className={`${open ? "w-[225px] p-[1.35rem]" : "w-0 p-0"} transition-width duration-300 overflow-y-auto hide-scrollbar transition-transform bg-custom-black text-custom-text-white 
-        min-h-screen md:pt-32 pt-24`}>
-            {width < 768 && (<div className={`my-4 absolute lg:top-7 top-3 lg:right-20 right-10`}>
-                <MdKeyboardArrowRight onClick={toggleSidebar} className={`${open ? "" : "bg-custom-black"} text-custom-text-white border border-white text-2xl rounded-lg cursor-pointer ${!open && "rotate-180"}`} />
+        <div className={`${open ? "w-[225px] px-[1.35rem] min-h-screen" : "w-[30px] p-0 h-[4.5rem]"} transition-width duration-300 overflow-y-auto hide-scrollbar transition-transform] text-custom-text-white 
+        `}>
+            <div className="md:mx-0 mx-1 flex justify-center items-center md:gap-2 gap-0 ">
+            {/* absolute lg:top-7 top-3 lg:right-20 right-10 */}
+            {width < 768 && (<div className={``}>
+                <MdKeyboardArrowRight onClick={toggleSidebar} className={`${open ? "" : "bg-custom-black"} text-custom-text-white border border-white text-xl mt-[-12px] rounded-lg cursor-pointer ${!open && "rotate-180"}`} />
             </div>)}
-
+                            <div className="pt-9 pb-12">
+                            {width > 768 &&<Image
+                                src="/images/logo1.png"
+                                width={36}
+                                height={36}
+                                layout="fixed"
+                                alt="logo"
+                            />}
+                            {/* {(width > 768 && open) && (
+                                <h1 className="text-lg font-bold text-custom-text-white uppercase">TIKR SMBL</h1>
+                            )} */}
+                            </div>
+                        </div>
             {open && <>
                 <TrendingType onTrendingTypeChange={handleTrendingTypeChange} />
                 {selectedTrendingType === 'Trending Stocks' && <TrendingTickersList trendingTickersData={trendingTickersData}/>}

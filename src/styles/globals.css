@@ -114,6 +114,7 @@ input[type="number"] {
 /* Vertical scrollbar (hidden) */
 ::-webkit-scrollbar:vertical {
     width: 0px;
+    
 }
 
 /* Horizontal scrollbar */
@@ -126,4 +127,162 @@ input[type="number"] {
 ::-webkit-scrollbar-track {
     background: #A9A9A9;
     border-radius: 10px;
+}
+
+
+
+/* AI Response */
+
+/* AI Response */
+.ai-message p {
+  margin-bottom: 18px; /* Adjust spacing between paragraphs */
+}
+
+.ai-message strong {
+  font-weight: 900; /* Extra bold */
+}
+
+.ai-message em {
+  font-style: italic; /* Ensure italic text is styled correctly */
+}
+
+.ai-message ol,
+.ai-message ul {
+  margin-top: 10px; /* Space above lists */
+  margin-bottom: 15px; /* Space below lists */
+  padding-left: 20px; /* Indentation of lists */
+}
+
+.ai-message li {
+  margin-bottom: 8px; /* Space between list items */
+}
+
+.ai-message ol {
+  list-style-type: decimal; /* Ordered list style */
+}
+
+.ai-message ul {
+  list-style-type: disc; /* Unordered list style */
+}
+
+.ai-message h1,
+.ai-message h2,
+.ai-message h3,
+.ai-message h4,
+.ai-message h5,
+.ai-message h6 {
+  margin-top: 15px; /* Space above headings */
+  margin-bottom: 15px; /* Space below headings */
+  font-weight: 900; /* Bold headings */
+}
+
+.ai-message blockquote {
+  margin: 20px 0; /* Space around blockquotes */
+  padding-left: 20px; /* Indentation for blockquotes */
+  border-left: 5px solid #ccc; /* Visual indicator for blockquotes */
+}
+
+.ai-message {
+  margin-bottom: 20px;
+  font-size: 1.1rem;
+  line-height: 2rem;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.ai-message code {
+  padding: 6px 4px 6px 0px;
+  border-radius: 3px;
+  font-weight: normal;
+}
+
+.ai-message pre {
+  border-radius: 10px;
+  overflow-x: auto;
+  margin: 0px 0px !important;
+}
+
+.ai-message pre code {
+  background: none;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+}
+
+/* Ai table */
+.ai-message table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px; /* Adjust as needed */
+}
+
+.ai-message th,
+.ai-message td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: left; /* Or center, if you prefer */
+}
+
+.ai-message th {
+  background-color: #f2f2f2; /* Light gray background for header */
+  font-weight: bold;
+  width:10%;
+  font-size: 1.2rem;
+}
+
+.ai-message tr:nth-child(even) {
+  background-color: #f9f9f9; /* Light gray background for even rows */
+}
+
+.ai-message tr:hover {
+  background-color: #ddd; /* Light gray background on hover */
+}
+
+.code-block {
+  width: 100%;
+  background-color: #2F2F2F;
+  border-radius: 15px;
+}
+
+/* Custom CSS for SweetAlert2 buttons */
+.swal2-confirm {
+  background-color: #000000 !important;
+  color: white !important;
+  border-radius: 9999px !important;
+}
+
+.swal2-cancel {
+  background-color: #d33 !important;
+  color: white !important;
+  border-radius: 9999px !important;
+}
+
+.font-choose{
+  font-family: __Karla_78bc08, __Karla_Fallback_78bc08, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  font-size:17.6px;
+  line-height:32px;
+}
+
+.table-row {
+  border-bottom: 10px solid transparent; /* Adds space between rows */
+}
+
+/* .tv-embed-widget-wrapper__body{
+  border:1px solid #2759E4 !important;
+} */
+
+/* .justify-text {
+  text-align: justify;
+  -webkit-hyphens: auto;
+  -ms-hyphens: auto;
+  hyphens: auto;
+  word-spacing: -0.2px;
+  max-width: 600px;
+} */
+
+.justify-text {
+  text-align: justify; 
+  word-break: break-word;  
+  hyphens: none;
+  overflow-wrap: break-word;
 }

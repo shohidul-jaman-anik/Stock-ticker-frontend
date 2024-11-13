@@ -9,8 +9,9 @@ const PortfolioList = ({ data }) => {
         // router.push(`/dashboard/stocks/${data?._id}`);
     };
 
+    // bg-custom-black
     return (
-        <tr onClick={handleClick} style={{ cursor: 'pointer' }}>
+        <tr onClick={handleClick} style={{ cursor: 'pointer' }} className="dark:bg-custom-black bg-custom-bg-white dark:text-custom-text-white text-custom-text-black">
             <td className="text-[14px] md:text-[16px] px-6 py-6 whitespace-nowrap">{data?.companyName}</td>
             <td className="text-[14px] md:text-[16px] px-6 py-6 whitespace-nowrap text-custom-dark-green uppercase font-medium">{data?.change > 0 ? (
                 <div className='flex gap-1'>

@@ -23,26 +23,26 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
     };
 
     return (
-        <div className={`absolute flex flex-col w-auto md:w-72 h-auto bg-custom-black mr-5 shadow-lg rounded-lg overflow-hidden z-10 ${isOpen ? 'translate-x-0' : '-translate-x-full fixed left-0 '} transition-transform duration-300 ease-in-out md:translate-x-0 md:relative md:w-auto`}>
+        <div className={`absolute flex flex-col w-auto md:w-72 h-auto bg-custom-bg-main-white !mr-0 shadow-lg rounded-none overflow-hidden z-10 ${isOpen ? 'translate-x-0' : '-translate-x-full fixed left-0 '} transition-transform duration-300 ease-in-out md:translate-x-0 md:relative md:w-auto`}>
             <div className="md:hidden absolute top-0 right-0">
-                <IoMdClose onClick={toggleSidebar} className='h-5 w-5 cursor-pointer text-custom-text-custom-text-white' />
+                <IoMdClose onClick={toggleSidebar} className='h-5 w-5 cursor-pointer text-custom-text-black' />
             </div>
-            <div className="flex items-center justify-between px-4 py-[6px] border rounded-lg border-custom-border-light-blue mt-4 mx-4 cursor-pointer">
-                <FaComment className="xl:mr-2 mr-1 xl:w-6 xl:h-6" />
-                <h1 className="text-md lg:text-sm xl:text-lg font-bold text-custom-text-custom-text-white capitalize ">New Chat</h1>
+            <div className="flex items-center justify-between px-4 py-[6px] border rounded-lg border-custom-border-gray mt-5 mx-4 cursor-pointer">
+                <FaComment className="xl:mr-2 mr-1 xl:w-6 xl:h-6 text-custom-text-black" />
+                <h1 className="text-md lg:text-sm xl:text-lg font-bold text-custom-text-black capitalize ">New Chat</h1>
             </div>
             <div className="px-4 py-2 flex-1 overflow-y-auto">
-                <h3 className="text-custom-text-white text-md lg:text-sm xl:text-lg mt-1 mb-3 font-medium">History</h3>
+                <h3 className="text-custom-text-black text-md lg:text-sm xl:text-lg mt-1 mb-4 font-medium">History</h3>
                 <div>
                     {historyData.map(item => (
-                        <div key={item?._id} className="hover:bg-custom-deep-black rounded-md xl:px-4 px-2 py-2 mb-1 flex items-center cursor-pointer">
-                            <FaHistory className="mr-2 text-custom-light-green" />
-                            <span className="text-custom-text-white font-medium text-md lg:text-sm xl:text-lg">{item?.message}</span>
+                        <div key={item?._id} className="hover:bg-custom-bg-hover-gray  bg-custom-bg-deep-gray rounded-md xl:px-4 px-2 py-2 mb-2 flex items-center cursor-pointer">
+                            <FaHistory className="mr-2 text-custom-text-black" />
+                            <span className="text-custom-text-black font-medium text-md lg:text-sm xl:text-lg">{item?.message}</span>
                         </div>
                     ))}
                 </div>
             </div>
-            <div className="flex gap-3 items-center justify-start bg-custom-deep-black rounded-md xl:px-4 px-2 xl:py-[10px] 
+            {/* <div className="flex gap-3 items-center justify-start bg-custom-deep-black rounded-md xl:px-4 px-2 xl:py-[10px] 
             py-2 mx-4 cursor-pointer mb-4">
                 <div className="avatar">
                     <div className="lg:w-6 xl:w-12 w-7 rounded-full">
@@ -55,8 +55,8 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                         />
                     </div>
                 </div>
-                <span className="font-bold text-custom-text-custom-text-white capitalize text-md lg:text-sm xl:text-lg">{userInfo?.username}</span>
-            </div>
+                <span className="font-bold text-custom-text-custom-text-black capitalize text-md lg:text-sm xl:text-lg">{userInfo?.username}</span>
+            </div> */}
         </div>
     );
 };

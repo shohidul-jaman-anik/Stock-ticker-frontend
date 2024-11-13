@@ -1,4 +1,3 @@
-import SideNavbar from '@/components/Layout/DashboardLayout/SideNavbar';
 import React, { useState } from 'react';
 import DashboardHomePage from '../dashboardHomePage';
 import EarningList from './earningList';
@@ -7,7 +6,6 @@ import Slider from 'react-slick';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 import EarningSearch from './earningSearch';
-import TrendingTickers from '@/components/TrendingTickers/TrendingTickers';
 
 const Earnings = () => {
     const [searchInput, setSearchInput] = useState("");
@@ -28,7 +26,8 @@ const Earnings = () => {
     const earningsData = [
         {
             _id: 1,
-            timeCalendar: 'Fri, Jul 07',
+            timeDay: 'Friday',
+            timeCalendar: 'July 07',
             point: 5,
             time: 'Mar/2023',
             symbol: 'SGML',
@@ -43,7 +42,8 @@ const Earnings = () => {
         },
         {
             _id: 2,
-            timeCalendar: 'Thu, Jul 06',
+            timeDay: 'Thursday',
+            timeCalendar: 'July 06',
             point: 4,
             time: 'Jun/2023',
             symbol: 'XYZ',
@@ -58,7 +58,8 @@ const Earnings = () => {
         },
         {
             _id: 3,
-            timeCalendar: 'Wed, Jul 05',
+            timeDay: 'Wednesday',
+            timeCalendar: 'July 05',
             point: 3,
             time: 'Sep/2023',
             symbol: 'ABC',
@@ -73,7 +74,8 @@ const Earnings = () => {
         },
         {
             _id: 4,
-            timeCalendar: 'Tue, Jul 04',
+            timeDay: 'Tuesday',
+            timeCalendar: 'Jul 04',
             point: 2,
             time: 'Mar/2023',
             symbol: 'SGML',
@@ -88,7 +90,8 @@ const Earnings = () => {
         },
         {
             _id: 5,
-            timeCalendar: 'Mon, Jul 03',
+            timeDay: 'Monday',
+            timeCalendar: 'Jul 03',
             point: 7,
             time: 'Jun/2023',
             symbol: 'XYZ',
@@ -103,7 +106,8 @@ const Earnings = () => {
         },
         {
             _id: 6,
-            timeCalendar: 'Fri, Jun 30',
+            timeDay: 'Friday',
+            timeCalendar: 'Jun 30',
             point: 7,
             time: 'Sep/2023',
             symbol: 'ABC',
@@ -118,7 +122,8 @@ const Earnings = () => {
         },
         {
             _id: 7,
-            timeCalendar: 'Tue, Jul 04',
+            timeDay: 'Tuesday',
+            timeCalendar: 'Jul 04',
             point: 7,
             time: 'Mar/2023',
             symbol: 'SGML',
@@ -133,7 +138,8 @@ const Earnings = () => {
         },
         {
             _id: 8,
-            timeCalendar: 'Mon, Jul 03',
+            timeDay: 'Monday',
+            timeCalendar: 'Jul 03',
             point: 7,
             time: 'Jun/2023',
             symbol: 'XYZ',
@@ -148,7 +154,8 @@ const Earnings = () => {
         },
         {
             _id: 9,
-            timeCalendar: 'Fri, Jun 30',
+            timeDay: 'Friday',
+            timeCalendar: 'Jun 30',
             point: 7,
             time: 'Sep/2023',
             symbol: 'ABC',
@@ -169,7 +176,7 @@ const Earnings = () => {
         speed: 500,
         slidesToShow: 5,
         slidesToScroll: 1,
-        autoplay: true,
+        // autoplay: true,
         autoplaySpeed: 2000,
         responsive: [
             {
@@ -196,53 +203,36 @@ const Earnings = () => {
 
     return (
         <div>
-            <DashboardHomePage />
-            <div className="md:my-8 my-4">
-                <div className="flex justify-between items-center flex-wrap">
-                    <h1 className="text-lg font-bold text-custom-text-white capitalize lg:text-2xl">Earnings Calendar</h1>
-                <EarningSearch searchInput={searchInput} />
-                </div>
-                <div className='my-4'>
-                    <Slider {...settings}>
+            {/* <DashboardHomePage /> */}
+            <div>
+            <Slider {...settings}>
                         {earningsData.map((data, index) => (
                             <div key={data?._id}>
                                 <EarningCalendar data={data} />
                             </div>
                         ))}
                     </Slider>
-                    <div className='my-3 px-0 font-medium uppercase text-sm md:text-lg'>
-                        {earningsData?.length} of 33 results
-                    </div>
-                </div>
 
-                <div className="overflow-x-auto py-8">
-                    <table className="min-w-full divide-y divide-gray-200">
-                        <thead className="bg-custom-black">
-                            <tr>
-                                {tableHeaders.map((header, index) => (
-                                    <th key={index} className="px-6 py-3 md:text-md text-[15px] md:text-[17px] font-medium tracking-wider text-left text-custom-text-white capitalize">
-                                        {header}</th>
-                                ))}
-                            </tr>
-                        </thead>
-                        <tbody className="bg-custom-black divide-y divide-custom-border-gray">
-                            {earningsData.map((data, index) => (
-                                <EarningList key={data?._id} data={data} />
+<div className="overflow-x-auto py-4">
+                <table className="min-w-full border-separate lg:border-spacing-y-5 border-spacing-y-3">
+                    <thead className="dark:bg-custom-black bg-custom-bg-gray dark:text-custom-text-white text-custom-text-black">
+                        <tr>
+                            {tableHeaders.map((header, index) => (
+                                <th key={index} className="px-6 py-6 md:text-md text-[15px] md:text-[17px] font-medium tracking-wider text-left capitalize whitespace-nowrap">
+                                    {header}</th>
                             ))}
-                        </tbody>
-                    </table>
-                </div>
+                        </tr>
+                    </thead>
+                    <tbody className="dark:bg-custom-black bg-custom-bg-white dark:text-custom-text-white text-custom-text-black divide-y divide-none">
+                        {earningsData.map((data, index) => (
+                            <EarningList key={data?._id} data={data} />
+                        ))}
+                    </tbody>
+                </table>
+            </div>
             </div>
         </div>
     );
 };
 
 export default Earnings;
-
-Earnings.getLayout = function getLayout(page) {
-    return (
-        <SideNavbar trendingTickers={<TrendingTickers />}>
-            {page}
-        </SideNavbar>
-    )
-}

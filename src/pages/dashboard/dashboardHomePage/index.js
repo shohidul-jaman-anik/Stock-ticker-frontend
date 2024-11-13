@@ -21,7 +21,7 @@ const DashboardHomePage = () => {
             "indicator": "+65.25 (+0.43%)"
         },
         {
-            "title": "Gold",
+            "title": "Russell 2000",
             "value": "18,195.55",
             "indicator": "+95.95 (+0.83%)"
         },

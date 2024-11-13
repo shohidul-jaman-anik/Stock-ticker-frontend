@@ -13,7 +13,7 @@ const BiggestLosers = ({ biggestLosersData }) => {
 
                 <tbody>
                     {biggestLosersData.map(losers => (
-                        <tr className="border-t border-custom-gray" key={losers?.symbol}>
+                        <tr className="" key={losers?.symbol}>
                             <td className="py-3">
                                 <div>
                                     <h5 className="text-custom-light-blue text-md md:text-lg font-medium">{losers?.symbol}</h5>

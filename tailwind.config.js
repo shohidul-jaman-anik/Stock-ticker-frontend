@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+  darkMode: 'class',
   content: [
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -13,9 +14,16 @@ module.exports = {
           "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
       },
       colors: {
-        // primary: "#ff5722",
-        // secondary: "#4a148c",
-        // accent: "#00bcd4",  #181C27
+      n: {
+        1: "#FEFEFE",
+        2: "#232627",    //dark button hover background
+        3: "#141718",    //dark button background
+        4: "#FFFFFF",    //dark white text
+        5: "#B4B4B4",   //dark light white text
+        6: "#444444",   //dark chat border
+        7: "#0099FF",   //dark link color
+        8: "#6C7275",   //dark link color
+    },
 
         // Background:
         "custom-black": "#181C27",
@@ -27,6 +35,10 @@ module.exports = {
         "custom-bg-hover-blue": "#2563EB",
         "custom-bg-sky": "#B6E0FF",
         "custom-bg-gray": "#D9D9D9",
+        "custom-bg-light-gray": "#f0f2f5",
+        "custom-bg-deep-gray": "#ECECEC",   //left sidebar item
+        "custom-bg-hover-gray": "#F0F2F5", //left sidebar item
+        "custom-bg-main-white": "#F9F9F9", //left sidebar bg
 
         // Text:-
         "custom-text-white": "#FFFFFF",

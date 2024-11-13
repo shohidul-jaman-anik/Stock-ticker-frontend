@@ -1,17 +1,19 @@
 import React, { useState, useEffect } from 'react';
 import PortfolioList from './portfolioList';
+import PortfolioSearch from './portfolioSearch';
 import SideNavbar from '@/components/Layout/DashboardLayout/SideNavbar';
 import DashboardHomePage from '../dashboardHomePage';
 import TrendingTickers from '@/components/TrendingTickers/TrendingTickers';
 
 const PortfolioPage = () => {
     const [portfolioData, setPortfolioData] = useState([]);
+    const [searchInput, setSearchInput] = useState("");
     const tableHeaders = [
         'Company Name',
         'Change',
         'Current price',
         'Buying price',
-        'Share',
+        'Shares',
         'Net Amount',
     ];
 
@@ -64,18 +66,20 @@ const PortfolioPage = () => {
 
     return (
         <div>
-            <DashboardHomePage />
-            <div className="overflow-x-auto py-8">
-                <table className="min-w-full divide-y divide-gray-200">
-                    <thead className="bg-custom-black">
+            {/* <PortfolioSearch searchInput={searchInput} /> */}
+            {/* border-separate border-spacing-y-5  --> each row spacing   */}
+            <div className="overflow-x-auto">
+                <table className="min-w-full border-separate lg:border-spacing-y-5 border-spacing-y-3">
+                    <thead className="dark:bg-custom-black bg-custom-bg-gray">
                         <tr>
                             {tableHeaders.map((header, index) => (
-                                <th key={index} className="px-6 py-3 md:text-md text-[15px] md:text-[17px] font-medium tracking-wider text-left text-custom-text-white capitalize">
+                                <th key={index} className="px-6 py-6 md:text-md text-[15px] md:text-[17px] font-medium tracking-wider text-left dark:text-custom-text-white text-custom-text-black capitalize">
                                     {header}</th>
                             ))}
                         </tr>
                     </thead>
-                    <tbody className="bg-custom-black divide-y divide-custom-border-gray">
+                    {/* divide-custom-border-gray */}
+                    <tbody className="bg-custom-black divide-y divide-none">
                         {portfolioData.map((data, index) => (
                             <PortfolioList key={data?._id} data={data} />
                         ))}

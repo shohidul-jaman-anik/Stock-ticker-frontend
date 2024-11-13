@@ -1,13 +1,11 @@
 import SideNavbar from '@/components/Layout/DashboardLayout/SideNavbar';
 import React from 'react';
-import DashboardHomePage from '../dashboardHomePage';
 import NewsPost from './newsPost';
 import TrendingTickers from '@/components/TrendingTickers/TrendingTickers';
 
 const News = () => {
     return (
-        <div>
-            <DashboardHomePage />
+        <div className="mt-3">
             <NewsPost />
         </div>
     );
